@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css"><style>#project-link-row[hidden] { display: none; } #project-link { color: var(--green-dark); text-decoration: underline; } #aspro-link { width: min(100%, 177px); min-height: 40px; border-radius: 9px; font-size: 11px; font-weight: 700; text-decoration: none; } #aspro-link:hover { transform: none; }</style></head><body>
+<link rel="stylesheet" href="styles.css"><style>#context-preview .fact[hidden] { display: none; } #project-link, #github-link { color: var(--green-dark); text-decoration: underline; } #aspro-link { width: min(100%, 177px); min-height: 40px; border-radius: 9px; font-size: 11px; font-weight: 700; text-decoration: none; } #aspro-link:hover { transform: none; }</style></head><body>
   <main class="detailPage">
   <header class="detailTop"><a href="#">← <!-- -->Реестр разработок</a><div><span class="demo-mark">ПРОТОТИП</span><span>DEV HUB</span></div></header>
   <section class="detailHero"><div class="detailHeroContent">
@@ -44,6 +44,8 @@
 2. Подготовить текст напоминания и проверить защиту от дублей.
 3. Провести недельный пилот на операционной команде.</p></div>
 <div class="fact"><span>Критерий успеха</span><p data-context="success">На пилоте каждое тестовое напоминание приходит вовремя и один раз. Закрытые карточки и задачи без срока исключены из рассылки.</p></div><div class="fact" id="project-link-row" hidden><span>Ссылка на проект</span><p><a id="project-link" target="_blank" rel="noopener noreferrer">Открыть проект</a></p></div>
+  <div class="fact" id="github-link-row" hidden><span>Репозиторий GitHub</span><p><a id="github-link" target="_blank" rel="noopener noreferrer">Открыть репозиторий</a></p></div>
+  <div class="fact" id="bot-name-row" hidden><span>Название или @ник бота</span><p id="bot-name"></p></div>
   </div>
   <form id="context-editor" class="triageForm registryForm" hidden>
     <label><span>Зачем это нужно</span><textarea name="situation" rows="3" maxlength="1500" required></textarea></label>
@@ -51,6 +53,8 @@
 <label><span>План работ</span><textarea name="stages" rows="3" maxlength="1500" required></textarea></label>
 <label><span>Критерий успеха</span><textarea name="success" rows="3" maxlength="1500" required></textarea></label>
     <label><span>Ссылка на проект</span><input name="projectUrl" type="url" placeholder="https://" inputmode="url"></label>
+    <label><span>Репозиторий GitHub</span><input name="githubUrl" type="url" placeholder="https://github.com/…" inputmode="url"></label>
+    <label><span>Название или @ник бота</span><input name="botName" maxlength="100"></label>
     <div class="saveActions"><button type="submit" class="primaryButton">Сохранить</button><button type="button" id="cancel-context" class="secondaryAction">Отмена</button></div>
   </form>
   <div class="triageForm registryForm">
@@ -62,7 +66,7 @@
 </section>
   
   
-  <section id="edit"><div class="triageForm registryForm"><details class="registryExtra"><summary>Дополнительные поля</summary><label><span>Предложить назначение</span><select name="assignment"><option value="" selected="">Без предложения</option><option value="demo-53">Сотрудник 53</option><option value="demo-60">Сотрудник 60</option><option value="demo-46">Сотрудник 46</option><option value="demo-9">Сотрудник 9</option><option value="demo-50">Сотрудник 50</option><option value="demo-17">Сотрудник 17</option><option value="demo-1">Сотрудник 1</option><option value="demo-22">Сотрудник 22</option><option value="demo-103">Сотрудник 103</option><option value="demo-32">Сотрудник 32</option><option value="demo-63">Сотрудник 63</option><option value="demo-61">Сотрудник 61</option><option value="demo-14">Сотрудник 14</option><option value="demo-74">Сотрудник 74</option><option value="demo-81">Сотрудник 81</option><option value="demo-97">Сотрудник 97</option><option value="demo-57">Сотрудник 57</option><option value="demo-95">Сотрудник 95</option><option value="demo-83">Сотрудник 83</option><option value="demo-77">Сотрудник 77</option><option value="demo-30">Сотрудник 30</option><option value="demo-7">Сотрудник 7</option></select></label><small>Назначение коллеге вступает в силу после его подтверждения.</small><label><span>Дата начала</span><input type="date" name="startedOn" value=""></label><label><span>Следующий шаг</span><input name="nextStep" value=""></label><label><span>Кого касается и как часто</span><input name="audience" value=""></label><label><span>Ожидаемый результат</span><input name="desiredResult" value="За два рабочих дня до срока и утром в день дедлайна бот присылает исполнителю одно личное напоминание со ссылкой на карточку."></label><label><span>Критерий успеха</span><input name="successMetric" value="На пилоте каждое тестовое напоминание приходит вовремя и один раз. Закрытые карточки и задачи без срока исключены из рассылки."></label><label><span>Репозиторий GitHub</span><input type="url" name="githubUrl" value=""></label><label><span>Описание проекта, этапы и материалы</span><textarea name="projectDescription" rows="5"></textarea></label></details><details id="history" class="registryHistory registryExtra"><summary>История карточки</summary><ol><li><time datetime="2026-12-09T06:58:22.929Z">09.12.2026</time><strong>Создана карточка</strong><span>Мила Фисенко</span></li></ol></details></div></section></article>
+  <section id="edit"><div class="triageForm registryForm"><details class="registryExtra"><summary>Дополнительные поля</summary><label><span>Предложить назначение</span><select name="assignment"><option value="" selected="">Без предложения</option><option value="demo-53">Сотрудник 53</option><option value="demo-60">Сотрудник 60</option><option value="demo-46">Сотрудник 46</option><option value="demo-9">Сотрудник 9</option><option value="demo-50">Сотрудник 50</option><option value="demo-17">Сотрудник 17</option><option value="demo-1">Сотрудник 1</option><option value="demo-22">Сотрудник 22</option><option value="demo-103">Сотрудник 103</option><option value="demo-32">Сотрудник 32</option><option value="demo-63">Сотрудник 63</option><option value="demo-61">Сотрудник 61</option><option value="demo-14">Сотрудник 14</option><option value="demo-74">Сотрудник 74</option><option value="demo-81">Сотрудник 81</option><option value="demo-97">Сотрудник 97</option><option value="demo-57">Сотрудник 57</option><option value="demo-95">Сотрудник 95</option><option value="demo-83">Сотрудник 83</option><option value="demo-77">Сотрудник 77</option><option value="demo-30">Сотрудник 30</option><option value="demo-7">Сотрудник 7</option></select></label><small>Назначение коллеге вступает в силу после его подтверждения.</small><label><span>Дата начала</span><input type="date" name="startedOn" value=""></label><label><span>Следующий шаг</span><input name="nextStep" value=""></label><label><span>Кого касается и как часто</span><input name="audience" value=""></label><label><span>Ожидаемый результат</span><input name="desiredResult" value="За два рабочих дня до срока и утром в день дедлайна бот присылает исполнителю одно личное напоминание со ссылкой на карточку."></label><label><span>Критерий успеха</span><input name="successMetric" value="На пилоте каждое тестовое напоминание приходит вовремя и один раз. Закрытые карточки и задачи без срока исключены из рассылки."></label><label><span>Описание проекта, этапы и материалы</span><textarea name="projectDescription" rows="5"></textarea></label></details><details id="history" class="registryHistory registryExtra"><summary>История карточки</summary><ol><li><time datetime="2026-12-09T06:58:22.929Z">09.12.2026</time><strong>Создана карточка</strong><span>Мила Фисенко</span></li></ol></details></div></section></article>
   <aside class="detailRail"><section class="discussion railDiscussion" id="discussion" aria-labelledby="discussion-heading"><div class="discussionHeader"><div><h2 id="discussion-heading">Обсуждение <span>0</span></h2><p>Предложения, вопросы и наработки по этой инициативе.</p></div></div>
   <nav class="discussionPages" aria-label="Страницы обсуждения"></nav><div class="discussionEmpty">Пока нет комментариев. Если у тебя есть похожая разработка или предложение, расскажи о ней.</div><div class="commentList"></div><form class="commentForm commentComposer">
 <label for="new-comment">Добавить комментарий</label><textarea id="new-comment" maxlength="5000" rows="4" placeholder="Есть похожая разработка, предложение или вопрос? Напиши здесь." required=""></textarea><div class="commentFormActions"><button type="submit" disabled="">Отправить комментарий</button><span>0<!-- --> / 5000</span></div><p class="commentHint">Комментарии в прототипе видны до перезагрузки страницы.</p></form></section></aside></section>
@@ -188,12 +192,19 @@ const contextPreview = document.querySelector('#context-preview');
 const contextEditor = document.querySelector('#context-editor');
 const editContext = document.querySelector('#edit-context');
 const contextRows = [...contextPreview.querySelectorAll('[data-context]')];
-const projectLinkRow = document.querySelector('#project-link-row');
-const projectLink = document.querySelector('#project-link');
-const projectUrlInput = contextEditor.elements.namedItem('projectUrl');
-const projectUrlKey = 'dev044-preview:project-url';
+const resources = [
+  ['projectUrl', 'project-url', '#project-link-row', '#project-link', true],
+  ['githubUrl', 'github-url', '#github-link-row', '#github-link', true],
+  ['botName', 'bot-name', '#bot-name-row', '#bot-name', false],
+].map(([field, storage, row, output, isLink]) => ({
+  input: contextEditor.elements.namedItem(field),
+  key: 'dev044-preview:' + storage,
+  row: document.querySelector(row),
+  output: document.querySelector(output),
+  isLink,
+}));
 
-function projectUrl(value) {
+function safeResourceUrl(value) {
   try {
     const url = new URL(value);
     return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
@@ -202,19 +213,25 @@ function projectUrl(value) {
   }
 }
 
-function displayProjectLink(url) {
-  projectLinkRow.hidden = !url;
-  if (url) projectLink.href = url;
-  else projectLink.removeAttribute('href');
+function showResource(resource, value) {
+  resource.row.hidden = !value;
+  if (resource.isLink) {
+    if (value) resource.output.href = value;
+    else resource.output.removeAttribute('href');
+  } else {
+    resource.output.textContent = value;
+  }
 }
 
-try {
-  displayProjectLink(projectUrl(localStorage.getItem(projectUrlKey) ?? ''));
-} catch {
-  // The link still works during the current page visit.
+for (const resource of resources) {
+  try {
+    const saved = localStorage.getItem(resource.key) ?? '';
+    showResource(resource, resource.isLink ? safeResourceUrl(saved) : saved);
+  } catch {
+    // Browser storage is optional for the preview.
+  }
+  resource.input.addEventListener('input', () => resource.input.setCustomValidity(''));
 }
-
-projectUrlInput.addEventListener('input', () => projectUrlInput.setCustomValidity(''));
 const contextMirrors = {
   result: document.querySelector('input[name="desiredResult"]'),
   success: document.querySelector('input[name="successMetric"]'),
@@ -228,8 +245,12 @@ function showContextEditor(show) {
     contextRows.forEach(row => {
       contextEditor.elements.namedItem(row.dataset.context).value = row.textContent;
     });
-    projectUrlInput.value = projectLink.getAttribute('href') ?? '';
-    projectUrlInput.setCustomValidity('');
+    resources.forEach(resource => {
+      resource.input.value = resource.isLink
+        ? resource.output.getAttribute('href') ?? ''
+        : resource.output.textContent;
+      resource.input.setCustomValidity('');
+    });
     contextEditor.elements.namedItem(contextRows[0].dataset.context).focus();
   } else {
     editContext.focus();
@@ -241,12 +262,16 @@ document.querySelector('#cancel-context').addEventListener('click', () => showCo
 contextEditor.addEventListener('submit', event => {
   event.preventDefault();
   const values = new FormData(contextEditor);
-  const inputUrl = projectUrlInput.value.trim();
-  const url = projectUrl(inputUrl);
-  if (inputUrl && !url) {
-    projectUrlInput.setCustomValidity('Укажите ссылку, начинающуюся с https:// или http://.');
-    projectUrlInput.reportValidity();
-    return;
+  const resourceValues = [];
+  for (const resource of resources) {
+    const raw = resource.input.value.trim();
+    const value = raw && resource.isLink ? safeResourceUrl(raw) : raw;
+    if (raw && !value) {
+      resource.input.setCustomValidity('Укажите ссылку, начинающуюся с https:// или http://.');
+      resource.input.reportValidity();
+      return;
+    }
+    resourceValues.push([resource, value]);
   }
   if (contextRows.some(row => !values.get(row.dataset.context).trim())) return;
 
@@ -255,11 +280,13 @@ contextEditor.addEventListener('submit', event => {
     row.textContent = values.get(field).trim();
     if (contextMirrors[field]) contextMirrors[field].value = row.textContent;
   });
-  displayProjectLink(url);
-  try {
-    localStorage.setItem(projectUrlKey, url);
-  } catch {
-    // The link remains visible until the page is reloaded.
+  for (const [resource, value] of resourceValues) {
+    showResource(resource, value);
+    try {
+      localStorage.setItem(resource.key, value);
+    } catch {
+      // The value remains visible until the page is reloaded.
+    }
   }
   showContextEditor(false);
 });
