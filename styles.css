@@ -195,16 +195,6 @@
 }
 
 
-#comment-nickname {
-  width: 100%;
-  min-height: 36px;
-  padding: 7px 12px;
-  border: 1px solid #c7d6cf;
-  border-radius: 9px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-}
 
 .preview-comment header {
   display: flex;
