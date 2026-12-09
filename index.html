@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css"></head><body>
+<link rel="stylesheet" href="styles.css"><style>#project-link-row[hidden] { display: none; } #project-link { color: var(--green-dark); text-decoration: underline; }</style></head><body>
   <main class="detailPage">
   <header class="detailTop"><a href="#">← <!-- -->Реестр разработок</a><div><span class="demo-mark">ПРОТОТИП</span><span>DEV HUB</span></div></header>
   <section class="detailHero"><div class="detailHeroContent">
@@ -42,18 +42,20 @@
 <div class="fact"><span>План работ</span><p data-context="stages">1. Определить, какие карточки и статусы участвуют в рассылке.
 2. Подготовить текст напоминания и проверить защиту от дублей.
 3. Провести недельный пилот на операционной команде.</p></div>
-<div class="fact"><span>Критерий успеха</span><p data-context="success">На пилоте каждое тестовое напоминание приходит вовремя и один раз. Закрытые карточки и задачи без срока исключены из рассылки.</p></div></div>
+<div class="fact"><span>Критерий успеха</span><p data-context="success">На пилоте каждое тестовое напоминание приходит вовремя и один раз. Закрытые карточки и задачи без срока исключены из рассылки.</p></div><div class="fact" id="project-link-row" hidden><span>Ссылка на проект</span><p><a id="project-link" target="_blank" rel="noopener noreferrer">Открыть проект</a></p></div>
+  </div>
   <form id="context-editor" class="triageForm registryForm" hidden>
     <label><span>Зачем это нужно</span><textarea name="situation" rows="3" maxlength="1500" required></textarea></label>
 <label><span>Ожидаемый результат</span><textarea name="result" rows="3" maxlength="1500" required></textarea></label>
 <label><span>План работ</span><textarea name="stages" rows="3" maxlength="1500" required></textarea></label>
 <label><span>Критерий успеха</span><textarea name="success" rows="3" maxlength="1500" required></textarea></label>
+    <label><span>Ссылка на проект</span><input name="projectUrl" type="url" placeholder="https://" inputmode="url"></label>
     <div class="saveActions"><button type="submit" class="primaryButton">Сохранить</button><button type="button" id="cancel-context" class="secondaryAction">Отмена</button></div>
   </form>
   <div class="triageForm registryForm">
     <label>
       <span>Заметки по контексту</span>
-      <textarea id="context-notes" rows="3" placeholder="Уточнения, договорённости или открытые вопросы"></textarea>
+      <textarea id="context-notes" rows="3" placeholder="Уточнения, договорённости или открытые вопросы">На пилоте начнём с карточек операционной команды. Перед запуском проверим три случая: срок перенесли, исполнителя сменили, карточку закрыли до отправки.</textarea>
     </label>
   </div>
 </section>
@@ -185,6 +187,33 @@ const contextPreview = document.querySelector('#context-preview');
 const contextEditor = document.querySelector('#context-editor');
 const editContext = document.querySelector('#edit-context');
 const contextRows = [...contextPreview.querySelectorAll('[data-context]')];
+const projectLinkRow = document.querySelector('#project-link-row');
+const projectLink = document.querySelector('#project-link');
+const projectUrlInput = contextEditor.elements.namedItem('projectUrl');
+const projectUrlKey = 'dev044-preview:project-url';
+
+function projectUrl(value) {
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function displayProjectLink(url) {
+  projectLinkRow.hidden = !url;
+  if (url) projectLink.href = url;
+  else projectLink.removeAttribute('href');
+}
+
+try {
+  displayProjectLink(projectUrl(localStorage.getItem(projectUrlKey) ?? ''));
+} catch {
+  // The link still works during the current page visit.
+}
+
+projectUrlInput.addEventListener('input', () => projectUrlInput.setCustomValidity(''));
 const contextMirrors = {
   result: document.querySelector('input[name="desiredResult"]'),
   success: document.querySelector('input[name="successMetric"]'),
@@ -198,6 +227,8 @@ function showContextEditor(show) {
     contextRows.forEach(row => {
       contextEditor.elements.namedItem(row.dataset.context).value = row.textContent;
     });
+    projectUrlInput.value = projectLink.getAttribute('href') ?? '';
+    projectUrlInput.setCustomValidity('');
     contextEditor.elements.namedItem(contextRows[0].dataset.context).focus();
   } else {
     editContext.focus();
@@ -209,6 +240,13 @@ document.querySelector('#cancel-context').addEventListener('click', () => showCo
 contextEditor.addEventListener('submit', event => {
   event.preventDefault();
   const values = new FormData(contextEditor);
+  const inputUrl = projectUrlInput.value.trim();
+  const url = projectUrl(inputUrl);
+  if (inputUrl && !url) {
+    projectUrlInput.setCustomValidity('Укажите ссылку, начинающуюся с https:// или http://.');
+    projectUrlInput.reportValidity();
+    return;
+  }
   if (contextRows.some(row => !values.get(row.dataset.context).trim())) return;
 
   contextRows.forEach(row => {
@@ -216,6 +254,12 @@ contextEditor.addEventListener('submit', event => {
     row.textContent = values.get(field).trim();
     if (contextMirrors[field]) contextMirrors[field].value = row.textContent;
   });
+  displayProjectLink(url);
+  try {
+    localStorage.setItem(projectUrlKey, url);
+  } catch {
+    // The link remains visible until the page is reloaded.
+  }
   showContextEditor(false);
 });
 for (const [field, input] of Object.entries(contextMirrors)) {
@@ -229,9 +273,9 @@ for (const [field, input] of Object.entries(contextMirrors)) {
 }
 
 const contextNotes = document.querySelector('#context-notes');
-const notesKey = 'dev044-preview:context-notes';
+const notesKey = 'dev044-preview:context-notes-v2';
 try {
-  contextNotes.value = localStorage.getItem(notesKey) ?? '';
+  contextNotes.value = localStorage.getItem(notesKey) ?? (localStorage.getItem('dev044-preview:context-notes') || contextNotes.defaultValue);
   contextNotes.addEventListener('input', () => {
     localStorage.setItem(notesKey, contextNotes.value);
   });
