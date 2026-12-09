@@ -136,35 +136,10 @@
 }
 
 
-.detailGrid:has(+ .historyFooter) {
-  padding-bottom: 0;
-}
 
-.historyFooter {
-  max-width: 1120px;
-  margin: 18px auto 60px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #fff;
-}
 
-.historyFooter summary {
-  cursor: pointer;
-  color: var(--green-dark);
-  font-size: 12px;
-  font-weight: 750;
-}
 
-.historyFooter ol {
-  margin-bottom: 0;
-}
 
-@media (max-width: 720px) {
-  .historyFooter {
-    margin-inline: 16px;
-  }
-}
 
 #quick-type {
   appearance: none;
@@ -366,4 +341,45 @@
 
 #card-description {
   white-space: pre-wrap;
+}
+
+.contextHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.contextHeading h2 {
+  margin: 0;
+}
+
+#edit-context {
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#edit-context:hover {
+  background: var(--mint);
+}
+
+#context-editor[hidden] {
+  display: none;
+}
+
+#context-preview .fact p {
+  white-space: pre-wrap;
+}
+
+.registryForm > #history {
+  margin-block: 0;
 }
