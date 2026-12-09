@@ -193,3 +193,32 @@
 .quick-departments .registryCheck {
   justify-content: start;
 }
+
+
+#comment-nickname {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid #c7d6cf;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.preview-comment header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  margin-bottom: 4px;
+}
+
+.preview-comment time {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.preview-comment p {
+  margin: 0;
+}
