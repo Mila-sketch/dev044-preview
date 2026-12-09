@@ -14,7 +14,7 @@
   width: 100%;
   min-height: 50px;
   padding: 0 44px 0 18px;
-  border: 1px solid var(--green);
+  border: 0;
   border-radius: 10px;
   background: var(--green);
   color: #fff;
