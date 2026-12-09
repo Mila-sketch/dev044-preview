@@ -14,9 +14,9 @@
   width: 100%;
   min-height: 50px;
   padding: 0 44px 0 18px;
-  border: 1px solid #008447;
+  border: 1px solid var(--green);
   border-radius: 10px;
-  background: #00904e;
+  background: var(--green);
   color: #fff;
   font-size: 15px;
   font-weight: 750;
@@ -24,7 +24,7 @@
 }
 
 #quick-status:hover {
-  background: #008348;
+  background: var(--green-dark);
 }
 
 #quick-status:focus-visible {
