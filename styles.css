@@ -44,3 +44,24 @@
   transform: translateY(-65%) rotate(45deg);
   pointer-events: none;
 }
+
+.detailHeroContent {
+  padding-inline-start: 29px;
+}
+
+.detailHeroContent .cardStatus {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#deadline-summary {
+  min-height: 50px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .detailHeroContent {
+    padding-inline-start: 21px;
+  }
+}
