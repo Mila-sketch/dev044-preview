@@ -222,3 +222,83 @@
 .preview-comment p {
   margin: 0;
 }
+
+.initiative-meta dl,
+.initiative-meta dt:first-child {
+  margin-top: 0;
+}
+
+.initiative-meta dd:has(> select) {
+  position: relative;
+}
+
+.initiative-meta dd > select,
+.quick-departments > summary {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 30px 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.initiative-meta dd > select {
+  appearance: none;
+}
+
+.quick-departments {
+  padding: 0;
+  border: 0;
+}
+
+.quick-departments > summary {
+  position: relative;
+  display: block;
+  list-style: none;
+}
+
+.quick-departments > summary::-webkit-details-marker {
+  display: none;
+}
+
+.initiative-meta dd:has(> select)::after,
+.quick-departments > summary::after {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--green-dark);
+  border-bottom: 1.5px solid var(--green-dark);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+  content: "";
+}
+
+.quick-departments[open] > summary::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+
+.quick-departments .registryDepartmentChoices {
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.quick-departments .registryCheck {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.quick-departments .registryCheck:hover {
+  background: var(--mint);
+}
