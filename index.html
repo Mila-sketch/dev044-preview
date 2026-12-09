@@ -50,6 +50,12 @@
 <label><span>Критерий успеха</span><textarea name="success" rows="3" maxlength="1500" required></textarea></label>
     <div class="saveActions"><button type="submit" class="primaryButton">Сохранить</button><button type="button" id="cancel-context" class="secondaryAction">Отмена</button></div>
   </form>
+  <div class="triageForm registryForm">
+    <label>
+      <span>Заметки по контексту</span>
+      <textarea id="context-notes" rows="3" placeholder="Уточнения, договорённости или открытые вопросы"></textarea>
+    </label>
+  </div>
 </section>
   
   
@@ -220,6 +226,17 @@ for (const [field, input] of Object.entries(contextMirrors)) {
     }
     contextPreview.querySelector('[data-context="' + field + '"]').textContent = input.value.trim();
   });
+}
+
+const contextNotes = document.querySelector('#context-notes');
+const notesKey = 'dev044-preview:context-notes';
+try {
+  contextNotes.value = localStorage.getItem(notesKey) ?? '';
+  contextNotes.addEventListener('input', () => {
+    localStorage.setItem(notesKey, contextNotes.value);
+  });
+} catch {
+  // The field remains editable when browser storage is unavailable.
 }
 </script>
 </body></html>
