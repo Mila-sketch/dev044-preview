@@ -322,24 +322,31 @@
 }
 
 
+.detailHeroContent {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+}
+
 #edit-summary {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
+  min-height: 28px;
+  margin-inline-start: auto;
+  padding: 0 8px;
   border: 0;
   border-radius: 7px;
   background: transparent;
   color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 650;
   cursor: pointer;
 }
 
-#edit-summary span {
-  padding: 0;
-  background: none;
-  font-size: 19px;
-  line-height: 1;
+@media (max-width: 720px) {
+  .detailHeroContent {
+    padding: 20px;
+  }
 }
 
 #edit-summary:hover {
