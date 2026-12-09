@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css"><style>#project-link-row[hidden] { display: none; } #project-link { color: var(--green-dark); text-decoration: underline; }</style></head><body>
+<link rel="stylesheet" href="styles.css"><style>#project-link-row[hidden] { display: none; } #project-link { color: var(--green-dark); text-decoration: underline; } #aspro-link { width: min(100%, 177px); min-height: 40px; border-radius: 9px; font-size: 11px; font-weight: 700; text-decoration: none; } #aspro-link:hover { transform: none; }</style></head><body>
   <main class="detailPage">
   <header class="detailTop"><a href="#">← <!-- -->Реестр разработок</a><div><span class="demo-mark">ПРОТОТИП</span><span>DEV HUB</span></div></header>
   <section class="detailHero"><div class="detailHeroContent">
@@ -21,6 +21,7 @@
       </select>
     </div>
     <button type="button" class="secondaryAction" id="deadline-summary" aria-controls="deadline-editor" aria-expanded="false" aria-label="Изменить срок: до 21.12.2026">До 21.12.2026</button>
+    <a class="primaryButton" id="aspro-link" href="https://fcg1.aspro.cloud/" target="_blank" rel="noopener noreferrer">Перейти в Аспро</a>
   </div>
   <div id="deadline-editor" class="triageForm registryForm" hidden><div class="triageColumns registryDeadline"><label><span>Желаемый срок</span><input type="date" name="dueOn" value="2026-12-21"></label><label class="registryCheck"><input type="checkbox"> <span>Без срока</span></label></div></div></div>
   <aside class="initiative-meta" aria-label="Данные карточки">
