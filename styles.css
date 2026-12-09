@@ -139,3 +139,34 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+
+.detailGrid:has(+ .historyFooter) {
+  padding-bottom: 0;
+}
+
+.historyFooter {
+  max-width: 1120px;
+  margin: 18px auto 60px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.historyFooter summary {
+  cursor: pointer;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.historyFooter ol {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .historyFooter {
+    margin-inline: 16px;
+  }
+}
