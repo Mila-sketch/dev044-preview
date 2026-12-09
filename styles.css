@@ -167,10 +167,12 @@
 }
 
 #quick-type {
+  appearance: none;
+  display: block;
   min-height: 25px;
   border: 0;
   border-radius: 7px;
-  padding: 0 6px 0 9px;
+  padding: 0 25px 0 9px;
   background: var(--mint);
   color: var(--green-dark);
   font-size: 9px;
@@ -291,4 +293,30 @@
 
 .quick-departments .registryCheck:hover {
   background: var(--mint);
+}
+
+.typeBadge {
+  position: relative;
+}
+
+.typeBadge::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  box-sizing: border-box;
+  border: solid var(--green-dark);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.quick-departments .registryDepartmentChoices {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.quick-departments .registryCheck {
+  gap: 8px;
 }
