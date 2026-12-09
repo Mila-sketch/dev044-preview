@@ -56,8 +56,24 @@
 }
 
 #deadline-summary {
+  width: min(100%, 218px);
   min-height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
   cursor: pointer;
+}
+
+#deadline-summary:hover {
+  background: var(--green-dark);
+}
+
+#deadline-summary:focus-visible {
+  outline: 2px solid #005e34;
+  outline-offset: 3px;
 }
 
 @media (max-width: 720px) {
